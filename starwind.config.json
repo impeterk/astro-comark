@@ -7,5 +7,18 @@
   },
   "componentDir": "src/components",
   "utilsDir": "src/lib/utils",
-  "components": []
+  "components": [
+    {
+      "name": "button",
+      "version": "2.3.3"
+    },
+    {
+      "name": "separator",
+      "version": "1.0.2"
+    },
+    {
+      "name": "button-group",
+      "version": "1.0.2"
+    }
+  ]
 }

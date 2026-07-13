@@ -8,11 +8,18 @@ import tailwindcss from "@tailwindcss/vite";
 import alpinejs from "@astrojs/alpinejs";
 import icon from "astro-icon";
 import vercel from "@astrojs/vercel";
+import { SITE } from "./src/consts";
+import { fileURLToPath, URL } from "node:url";
+
+import node from "@astrojs/node";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://example.com",
+  site: SITE,
   integrations: [mdx(), sitemap(), alpinejs(), icon()],
+  server: {
+    port: Number(process.env.PORT) || 4321,
+  },
 
   fonts: [
     {
@@ -41,6 +48,12 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+
+    resolve: {
+      alias: {
+        "@": fileURLToPath(new URL("./src", import.meta.url)),
+      },
+    },
   },
   output: "server",
   adapter: vercel(),

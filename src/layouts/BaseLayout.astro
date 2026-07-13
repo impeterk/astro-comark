@@ -1,0 +1,26 @@
+
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import DetectTheme from '@/lib/scripts/detect-theme.astro'
+import {type Theme} from '@/types'
+
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+const { title = SITE_TITLE, description = SITE_DESCRIPTION, pubDate = null, updatedDate = null, heroImage = '' } = Astro.props;
+const theme = (Astro.cookies.get("__theme")?.value || "system") as Theme;
+---
+<!doctype html>
+<html lang="en" class={theme}>
+	<head>
+    {
+    (!theme || theme === 'system') &&<DetectTheme />
+    }
+    <BaseHead title={title} description={description}/>
+	</head>
+	<body>
+    <slot>
+      Hello
+    </slot>
+    <Footer />
+  </body>
+</html>

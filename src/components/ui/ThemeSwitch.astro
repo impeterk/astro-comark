@@ -1,0 +1,53 @@
+---
+import { ButtonGroup } from "@/components/starwind/button-group";
+import { Icon } from "astro-icon/components";
+---
+<ButtonGroup x-data="themeSwitch">
+<button :class="setVariant('system')" @click="setTheme('system')" data-slot="button" ><Icon name="lucide:monitor" /> 
+  </button>
+  <button  :class="setVariant('light')" @click="setTheme('light')" data-slot="button" ><Icon name="lucide:sun" /> 
+  </button>
+  <button  :class="setVariant('dark')" @click="setTheme('dark')" data-slot="button" ><Icon name="lucide:moon" /> 
+  </button>
+
+
+</ButtonGroup>
+
+<script>
+import {button } from '@/components/starwind/button/variants'
+import Cookies from 'universal-cookie';
+import Alpine from 'alpinejs'
+import {type Theme} from '@/types'
+const cookies = new Cookies(null, {path: '/', maxAge: 60 * 60 * 24 *365})
+
+Alpine.data('themeSwitch', (initialTheme: string) => ({
+
+  theme: initialTheme,
+  init() {
+    this.theme = cookies.get('__theme') || 'system'
+    console.log(this.theme)
+  },
+
+
+  setTheme(theme: Theme) {
+    this.theme = theme
+    cookies.set('__theme', this.theme)
+
+
+    if (theme === "system") {
+      const resolve_system = window.matchMedia("(prefers-color-scheme: dark)")
+        .matches
+        ? "dark"
+        : "light";
+      theme += ` ${resolve_system}`;
+    }
+    document.documentElement.className = theme;
+  },
+
+  setVariant(theme:string) {
+    const variant = theme === this.theme ? 'default' : 'outline'
+    return button({variant, size: 'icon-sm'})
+  }
+
+}))
+</script>
